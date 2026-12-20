@@ -1,0 +1,2 @@
+-- Viết hàm tính toán nghiệp vụ
+-- Phụ trách: Xuân Chiến. Khung chờ tích hợp.
