@@ -1,0 +1,2 @@
+-- Viết thủ tục xử lý nghiệp vụ
+-- Phụ trách: Xuân Chiến. Khung chờ tích hợp.
