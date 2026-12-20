@@ -1,0 +1,2 @@
+-- Bổ sung ràng buộc dữ liệu
+-- Phụ trách: Trọng Diệp. Khung chờ tích hợp.
