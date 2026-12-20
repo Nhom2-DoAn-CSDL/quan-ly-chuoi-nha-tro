@@ -1,0 +1,2 @@
+-- Viết truy vấn Q01–Q10
+-- Phụ trách: Xuân Chiến. Khung chờ tích hợp.
