@@ -1,0 +1,2 @@
+-- Tạo view tra cứu và báo cáo
+-- Phụ trách: Xuân Chiến. Khung chờ tích hợp.
