@@ -1,0 +1,2 @@
+-- Phân quyền cho 4 tác nhân
+-- Phụ trách: Xuân Chiến. Khung chờ tích hợp.
