@@ -1,0 +1,2 @@
+-- Tạo bảng và khóa chính, khóa ngoại
+-- Phụ trách: Trọng Diệp. Khung chờ tích hợp.
