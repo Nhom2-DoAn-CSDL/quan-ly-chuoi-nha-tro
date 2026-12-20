@@ -23,4 +23,4 @@ Mỗi thành viên đưa phần việc vào thư mục cá nhân trên `develop`
 2. Giữ `database-design/` và `database-programming/` cùng cấp. Khi đưa script từ máy cá nhân lên, cập nhật đường dẫn thư mục cũ tương ứng. Giữ nguyên tên CSDL trong câu lệnh SQL.
 3. Khi có mã nguồn Java, mở pom.xml bằng IDE hỗ trợ Maven. Cấu hình ban đầu dùng JDK 17 và Microsoft JDBC Driver. Dùng `mvn test` để chạy các kiểm thử Java đã tích hợp.
 
-Các tệp .gitkeep chỉ giữ chỗ cho thư mục trống. Khung dự án chưa bao gồm ứng dụng hoàn chỉnh. Không đưa mật khẩu hoặc bản sao lưu CSDL lên GitHub.
+Hồng Ánh phụ trách phần giới thiệu. Các tệp SQL và Java ban đầu là khung chờ tích hợp. Các tệp .gitkeep chỉ giữ chỗ cho thư mục trống. Khung dự án chưa bao gồm ứng dụng hoàn chỉnh. Không đưa mật khẩu hoặc bản sao lưu CSDL lên GitHub.
