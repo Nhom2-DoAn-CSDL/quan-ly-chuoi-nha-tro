@@ -1,0 +1,2 @@
+-- Sinh dữ liệu mẫu
+-- Phụ trách: Trọng Diệp. Khung chờ tích hợp.
