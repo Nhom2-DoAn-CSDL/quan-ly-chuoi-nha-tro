@@ -1,0 +1,2 @@
+-- Kiểm soát dữ liệu bằng trigger
+-- Phụ trách: Xuân Chiến. Khung chờ tích hợp.
