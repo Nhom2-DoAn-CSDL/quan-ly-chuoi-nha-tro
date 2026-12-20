@@ -8,6 +8,8 @@
 | Lê Xuân Bắc | `bac-backend` | JDBC, DAO, Service và cấu hình Maven |
 | Hồ Long Dũng | `dung-frontend` | Java Swing, kiểm thử ứng dụng và biên bản T01–T12 |
 
+Hồng Ánh cập nhật bảng phân công. Xuân Bắc và Long Dũng cùng phụ trách Main.java và kiểm thử Java.
+
 ## Bàn giao và tổng hợp
 
 1. Dùng tài khoản cá nhân, chọn nhánh `develop` rồi mở đúng thư mục của mình trong bảng trên.
