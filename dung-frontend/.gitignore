@@ -1,0 +1,16 @@
+# Bỏ qua thư mục build của Maven/IDE khi push nhánh feature/dung-frontend
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+application.properties
+db.properties
+.env
+*.bak
+*.mdf
+*.ldf
+Thumbs.db
+.DS_Store
