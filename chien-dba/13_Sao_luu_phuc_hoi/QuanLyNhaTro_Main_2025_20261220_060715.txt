@@ -1,6 +1,0 @@
-Source lpc:.\SQLEXPRESS01 / QuanLyNhaTro_Chien
-Restored lpc:.\SQLEXPRESS01 / Chien13_184f502805df47e4ad257f6f4cc9ef16_Restore
-PASS COPY_ONLY CHECKSUM VERIFYONLY RESTORE CHECKDB CHECKCONSTRAINTS
-PASS 19 tables and all rows, constraints, keys, indexes, modules, permissions and role memberships
-Invoices=120, billed=544839000, payments=495963400, deposits=84000000
-SHA256 137F1E101FE29E6A61E9F3D07CCABB3CE48BA8EFE64A91F6D0BA19CBB915B5CA
