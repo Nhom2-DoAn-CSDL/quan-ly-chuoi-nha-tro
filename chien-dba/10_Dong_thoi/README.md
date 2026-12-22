@@ -1,10 +1,10 @@
 # Bước 10 – Kiểm thử CSDL
 
-Mở PowerShell tại thư mục dự án chứa database-programming và database-design. Chạy cả bộ bằng dòng đầu hoặc chọn một mã bằng dòng thứ hai.
+Mở PowerShell tại thư mục dự án chứa chien-dba và diep-database. Chạy cả bộ bằng dòng đầu hoặc chọn một mã bằng dòng thứ hai.
 
 ```powershell
-.\database-programming\10_Dong_thoi\Run-Step10.ps1
-.\database-programming\10_Dong_thoi\Run-Step10.ps1 -Case T07
+.\chien-dba\10_Dong_thoi\Run-Step10.ps1
+.\chien-dba\10_Dong_thoi\Run-Step10.ps1 -Case T07
 ```
 
 Tra [mục lục](../11_tests/README.md) để mở từng file SQL. Không F5 trực tiếp vì PowerShell điều phối phiên, giao dịch và thay tên CSDL. C1_C2_Hai_phien.sql là bài thực hành thủ công riêng.

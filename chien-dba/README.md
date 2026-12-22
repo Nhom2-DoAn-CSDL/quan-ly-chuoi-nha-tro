@@ -12,7 +12,7 @@
 ## 1. Chuẩn bị
 
 - Dùng SQL Server Database Engine và SQL Server Management Studio (SSMS). Nhóm đã chạy trên SQL Server Express 2022 và 2025. Để cài từ đầu, dùng tài khoản có quyền tạo CSDL và các đối tượng bên trong.
-- Giữ **database-programming** và **database-design** cùng cấp trong thư mục dự án. Khi làm việc với thư mục cục bộ cũ, script cũng hỗ trợ Chien và Ban_Diep; thay database-programming bằng Chien trong các lệnh bên dưới. Ba file của Diệp tạo 18 bảng nghiệp vụ, bổ sung ràng buộc và sinh dữ liệu. Xem [hướng dẫn dữ liệu](../database-design/README.md).
+- Giữ **chien-dba** và **diep-database** cùng cấp trong thư mục dự án. Khi làm việc với thư mục cục bộ cũ, script cũng hỗ trợ Chien và Ban_Diep; thay database-programming bằng Chien trong các lệnh bên dưới. Ba file của Diệp tạo 18 bảng nghiệp vụ, bổ sung ràng buộc và sinh dữ liệu. Xem [hướng dẫn dữ liệu](../diep-database/README.md).
 - Bộ tự động dùng PowerShell với tài khoản Windows hiện tại. Trên máy Chiến, instance chính là `.\SQLEXPRESS01` (2025), instance nguồn của T12 là `.\SQLEXPRESS` (2022). Chỉ cần một instance để cài DEMO thủ công.
 - Các file SQL của Chiến có lệnh `USE QuanLyNhaTro`. **Chọn tên khác trên thanh công cụ SSMS vẫn có thể chạy nhầm CSDL.** Nếu dùng tên khác, thay toàn bộ chuỗi `QuanLyNhaTro` trong bản sao các file cài đặt, báo cáo và kiểm thử, kể cả điều kiện `DB_NAME()`.
 
@@ -33,9 +33,9 @@ Mở lần lượt từng file bằng **File → Open → File**. Trong mỗi c�
 
 | Thứ tự | File | Kết quả |
 |---:|---|---|
-| 1 | [Ban_Diep/01_cau_truc.sql](../database-design/01_cau_truc.sql) | Tạo bảng, khóa và chỉ mục gốc |
-| 2 | [Ban_Diep/02_bo_sung.sql](../database-design/02_bo_sung.sql) | Bổ sung ràng buộc |
-| 3 | [Ban_Diep/05_du_lieu_mau.sql](../database-design/05_du_lieu_mau.sql) | Giữ `@mode='DEMO'` để chạy bộ kiểm thử chuẩn |
+| 1 | [Ban_Diep/01_cau_truc.sql](../diep-database/01_cau_truc.sql) | Tạo bảng, khóa và chỉ mục gốc |
+| 2 | [Ban_Diep/02_bo_sung.sql](../diep-database/02_bo_sung.sql) | Bổ sung ràng buộc |
+| 3 | [Ban_Diep/05_du_lieu_mau.sql](../diep-database/05_du_lieu_mau.sql) | Giữ `@mode='DEMO'` để chạy bộ kiểm thử chuẩn |
 | 4 | [03_views.sql](03_views.sql) | 5 view báo cáo nghiệp vụ |
 | 5 | [04_functions.sql](04_functions.sql) | 2 hàm tính chi phí điện nước và tỷ lệ lấp đầy |
 | 6 | [05_triggers.sql](05_triggers.sql) | 8 trigger kiểm soát giá, thanh toán và chứng từ |
@@ -90,10 +90,10 @@ Bước 09 tạo cấu trúc phân quyền. Cấp tài khoản là bước riên
 
 ## 5. Chạy kiểm thử
 
-Mở PowerShell **tại thư mục cha chứa database-programming và database-design**. Muốn chạy tất cả, chỉ cần lệnh sau.
+Mở PowerShell **tại thư mục cha chứa chien-dba và diep-database**. Muốn chạy tất cả, chỉ cần lệnh sau.
 
 ```powershell
-.\database-programming\17_Kiem_thu_tong_the\Run-All.ps1
+.\chien-dba\17_Kiem_thu_tong_the\Run-All.ps1
 ```
 
 Script dựng CSDL tạm từ mã nguồn. Cần quyền tạo, xóa CSDL thử, xem phiên chờ khóa, sao lưu và phục hồi. T12 còn cần hai instance và quyền trên thư mục tạm. Trước khi dùng trên máy khác, kiểm tra tên instance trong [Helpers.ps1](13_Sao_luu_phuc_hoi/Helpers.ps1), [Run-Step10.ps1](10_Dong_thoi/Run-Step10.ps1) và tên tài khoản dịch vụ SQL dùng cho thư mục sao lưu. Đổi tên kết nối trong cả hai script nếu cần.
@@ -101,7 +101,7 @@ Script dựng CSDL tạm từ mã nguồn. Cần quyền tạo, xóa CSDL thử,
 | Phạm vi | Cách chạy và xem kết quả |
 |---|---|
 | 205 bài riêng lẻ | [Mục lục file SQL](11_tests/README.md). Chọn bài và F5 trên DEMO thử. ID tự tăng có thể nhảy sau ROLLBACK. |
-| T01–T12 | `.\database-programming\10_Dong_thoi\Run-Step10.ps1`. Thêm `-Case T07` để thử riêng T07. [Hướng dẫn](10_Dong_thoi/README.md). Không F5 trực tiếp các file T. |
+| T01–T12 | `.\chien-dba\10_Dong_thoi\Run-Step10.ps1`. Thêm `-Case T07` để thử riêng T07. [Hướng dẫn](10_Dong_thoi/README.md). Không F5 trực tiếp các file T. |
 | Toàn bộ | [Biên bản](17_Kiem_thu_tong_the/README.md), [205 kết quả SQL](17_Kiem_thu_tong_the/SQL_001_205.csv), [nhật ký T01–T12](17_Kiem_thu_tong_the/T01_T12.txt) |
 
 Lần chạy đã ghi nhận 205/205 bài SQL và 12/12 kịch bản đạt. Kết quả áp dụng cho tầng CSDL. Mỗi lần chạy lại sẽ cập nhật các tệp kết quả theo từng giai đoạn.
@@ -112,9 +112,9 @@ Chạy từng lệnh sau theo mục đích. Các lệnh này độc lập với 
 
 | Mục đích | Lệnh PowerShell từ thư mục dự án |
 |---|---|
-| Đo trước và sau 4 index trên bản thử | `.\database-programming\12_do_hieu_nang\Run.ps1` |
-| Dựng và sao lưu DEMO, thử phục hồi sang instance khác | `.\database-programming\13_Sao_luu_phuc_hoi\Run.ps1 -Mode Demo` |
-| Sao lưu CSDL chính và thử phục hồi dưới tên mới | `.\database-programming\13_Sao_luu_phuc_hoi\Run.ps1 -Mode Main` |
+| Đo trước và sau 4 index trên bản thử | `.\chien-dba\12_do_hieu_nang\Run.ps1` |
+| Dựng và sao lưu DEMO, thử phục hồi sang instance khác | `.\chien-dba\13_Sao_luu_phuc_hoi\Run.ps1 -Mode Demo` |
+| Sao lưu CSDL chính và thử phục hồi dưới tên mới | `.\chien-dba\13_Sao_luu_phuc_hoi\Run.ps1 -Mode Main` |
 
 - [Đo 4 index](12_do_hieu_nang/README.md) dùng 100.000 bản ghi mỗi bảng liên quan và ghi lại CSV, kế hoạch thực thi. [Đo Q01–Q10](12_do_hieu_nang/Ket_qua_Q01_Q10_STRESS.md) là phép đo riêng trên STRESS 54.000 hóa đơn trong 24 tháng.
 - [Sao lưu và phục hồi](13_Sao_luu_phuc_hoi/README.md) có hướng dẫn mở .bak bằng SSMS. Các script dùng đúng tên instance và dịch vụ trên máy Chiến. Bản Main 2025 không dùng để phục hồi về 2022. Tệp .bak không được đưa vào Git. Sau phục hồi, kiểm tra lại SID và login trước khi dùng ứng dụng.

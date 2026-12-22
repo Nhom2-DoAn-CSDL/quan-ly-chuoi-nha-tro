@@ -31,7 +31,7 @@ Mở từng cặp .sqlplan bằng SSMS để đối chiếu.
 Từ thư mục dự án, chạy PowerShell với tài khoản Windows có quyền tạo và xóa CSDL thử, xem thống kê truy vấn trên SQLEXPRESS01.
 
 ```powershell
-.\database-programming\12_do_hieu_nang\Run.ps1
+.\chien-dba\12_do_hieu_nang\Run.ps1
 ```
 
 1. Script dựng CSDL ChienPerf_ riêng từ 01 và 02 của database-design. Bản sinh dữ liệu 05 được điều chỉnh trong bộ nhớ để mỗi hợp đồng lấy một kỳ trong 20 tháng kết thúc vào 11/2026. Đây là mẫu đo truy vấn, không mô phỏng toàn bộ lịch sử thanh toán từng hợp đồng.
