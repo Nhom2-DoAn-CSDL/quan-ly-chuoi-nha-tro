@@ -1,0 +1,27 @@
+﻿dbo.sp_CancelInvoice @invoice_id:bigint,@staff_id:bigint,@reason:nvarchar
+dbo.sp_CancelTenantTicket @ticket_id:bigint,@tenant_id:bigint
+dbo.sp_CreateContract @contract_no:varchar,@room_id:bigint,@tenant_id:bigint,@staff_id:bigint,@start_date:date,@end_date:date,@agreed_rent:decimal,@deposit_amount:decimal,@initial_electric:decimal,@initial_water:decimal,@member_ids:nvarchar,@services:nvarchar,@contract_id:bigint OUT
+dbo.sp_CreateTenantTicket @contract_id:bigint,@tenant_id:bigint,@category:nvarchar,@title:nvarchar,@description:nvarchar,@ticket_id:bigint OUT
+dbo.sp_GenerateMonthlyInvoice @contract_id:bigint,@staff_id:bigint,@period_from:date,@period_to:date,@invoice_id:bigint OUT
+dbo.sp_ProcessTicket @staff_id:bigint,@action:varchar,@ticket_id:bigint OUT,@room_id:bigint,@category:nvarchar,@title:nvarchar,@description:nvarchar,@repair_cost:decimal,@payer_type:varchar,@charge_method:varchar,@handled_by:bigint
+dbo.sp_RecordMeterReading @contract_id:bigint,@staff_id:bigint,@billing_year:int,@billing_month:int,@elec_new:decimal,@water_new:decimal,@note:nvarchar,@elec_replaced_usage:decimal,@water_replaced_usage:decimal,@elec_reset:decimal,@water_reset:decimal,@edit:bit
+dbo.sp_RecordPayment @invoice_id:bigint,@staff_id:bigint,@amount:decimal,@payment_method:varchar,@note:nvarchar,@payment_id:bigint OUT
+dbo.sp_TerminateContract @contract_id:bigint,@staff_id:bigint,@return_date:date,@deposit_deduction:decimal,@deduction_reason:nvarchar
+dbo.sp_WriteAuditLog @action:varchar,@entity_name:varchar,@entity_id:bigint,@branch_id:bigint,@staff_id:bigint,@tenant_id:bigint,@detail:nvarchar
+qlnt.AssignBranch @staff_id:bigint,@branch_id:bigint,@assign:bit
+qlnt.SaveBranch @code:varchar,@name:nvarchar,@address:nvarchar,@phone:varchar,@active:bit,@id:bigint
+qlnt.SaveRoom @branch_id:bigint,@room_code:varchar,@room_type_id:bigint,@floor_no:int,@status:varchar,@id:bigint
+qlnt.SaveService @code:varchar,@name:nvarchar,@unit:nvarchar,@price:decimal,@method:varchar,@active:bit,@id:bigint
+qlnt.SaveStaff @username:varchar,@full_name:nvarchar,@role:varchar,@active:bit,@phone:varchar,@password_hash:varchar,@id:bigint
+qlnt.SaveTenant @branch_id:bigint,@citizen_id:varchar,@full_name:nvarchar,@phone:varchar,@gender:nvarchar,@dob:date,@hometown:nvarchar,@residence:varchar,@username:varchar,@password_hash:varchar
+qlnt.SetRoomRate @branch_id:bigint,@room_type_id:bigint,@price:decimal,@valid_from:date
+qlnt.SetUtilityRate @branch_id:bigint,@utility_type:varchar,@price:decimal,@valid_from:date
+qlnt.sp_CancelInvoice @invoice_id:bigint,@reason:nvarchar
+qlnt.sp_CancelTenantTicket @ticket_id:bigint
+qlnt.sp_CreateContract @contract_no:varchar,@room_id:bigint,@tenant_id:bigint,@start_date:date,@end_date:date,@agreed_rent:decimal,@deposit_amount:decimal,@initial_electric:decimal,@initial_water:decimal,@member_ids:nvarchar,@services:nvarchar,@contract_id:bigint OUT
+qlnt.sp_CreateTenantTicket @contract_id:bigint,@category:nvarchar,@title:nvarchar,@description:nvarchar,@ticket_id:bigint OUT
+qlnt.sp_GenerateMonthlyInvoice @contract_id:bigint,@period_from:date,@period_to:date,@invoice_id:bigint OUT
+qlnt.sp_ProcessTicket @action:varchar,@ticket_id:bigint OUT,@room_id:bigint,@category:nvarchar,@title:nvarchar,@description:nvarchar,@repair_cost:decimal,@payer_type:varchar,@charge_method:varchar,@handled_by:bigint
+qlnt.sp_RecordMeterReading @contract_id:bigint,@billing_year:int,@billing_month:int,@elec_new:decimal,@water_new:decimal,@note:nvarchar,@elec_replaced_usage:decimal,@water_replaced_usage:decimal,@elec_reset:decimal,@water_reset:decimal,@edit:bit
+qlnt.sp_RecordPayment @invoice_id:bigint,@amount:decimal,@payment_method:varchar,@note:nvarchar,@payment_id:bigint OUT
+qlnt.sp_TerminateContract @contract_id:bigint,@return_date:date,@deposit_deduction:decimal,@deduction_reason:nvarchar
