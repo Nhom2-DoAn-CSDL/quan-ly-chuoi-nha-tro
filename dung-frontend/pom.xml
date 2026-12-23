@@ -55,4 +55,5 @@
       </plugin>
     </plugins>
   </build>
+    <name>quan-ly-chuoi-nha-tro</name>
 </project>
